@@ -12,8 +12,8 @@ def fetch_league_data():
     """Fetch comprehensive league data from ESPN API"""
     data = {}
     
-    # Fetch data for multiple years (2014-2025)
-    for year in range(2014, 2026):
+    # Fetch every season from 2014 through the current year.
+    for year in range(2014, datetime.now().year + 1):
         try:
             league = League(LEAGUE_ID, year, espn_s2=ESPN_S2, swid=SWID)
             
